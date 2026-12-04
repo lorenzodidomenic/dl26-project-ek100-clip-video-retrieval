@@ -5,7 +5,7 @@ Obiettivo extra della traccia:
 > *Transition from frozen encoders to full model fine-tuning noting improvements versus massive
 > computational cost increases.*
 
-Stato: **progettazione fatta (2026-12-01); F0–F6 fatti (2026-12-04), prossimo passo F7.** Si procede
+Stato: **progettazione fatta (2026-12-01); **Tutti i passi F0–F7 fatti (2026-12-04).** Risultati nella sezione 4.** Si procede
 un passo alla volta (F0 → F7), con una verifica dopo ogni passo.
 
 Vincolo: il progetto è già pubblicato, quindi l'Extra 1 **aggiunge** file e opzioni senza cambiare
@@ -147,7 +147,7 @@ Un file per passo; dopo ogni passo ci si ferma per la verifica.
 | **F4** ✅ | `train.py` (`--finetune-layers`, `--lr-text`) + tempo e memoria in `callbacks.py` | `overfit_check` con N = 4 memorizza 256 coppie; run di prova di 2 epoche | ~5 min |
 | **F5** ✅ | Esperimenti sul val: N = 4 ai seed 0, 1 e 2 | tabella sul val, media ± std | **~4–6 h** (una notte) |
 | **F6** ✅ | `finetune_eval.py`: **una volta** sul test, tabella dei costi, figura | `finetune_test.csv` + figura | ~5 min |
-| **F7** | README (riga nella pipeline) e risultati annotati per il report | — | — |
+| **F7** ✅ | README (riga nella pipeline) e risultati annotati per il report | — | — |
 
 ### Risultato atteso per il report
 
@@ -158,6 +158,56 @@ Un file per passo; dopo ogni passo ci si ferma per la verifica.
 | MPNet intero | non allenato | — | 111 M | ~17 min (misurato) | stima | — |
 
 Più una figura "guadagno in R@10 contro costo".
+
+---
+
+## 4. Risultati (per il report)
+
+Config: MPNet, ultimi N = 4 layer allenabili con lr 1e-5, teste da zero con la config di `final.yaml`
+(lr 1e-4, loss `classe`), 3 seed. Modello scelto sempre sul val; test valutato una volta.
+
+**Val** (epoca migliore, media ± std):
+
+| Modello | classe R@10 | esatto R@10 | nuove classe R@10 |
+| :--- | :---: | :---: | :---: |
+| Congelato | 75.51 ± 0.50 | 13.80 ± 0.04 | 17.46 ± 0.85 |
+| Fine-tuning N = 4 | 74.32 ± 0.60 | 12.38 ± 0.19 | 14.04 ± 0.21 |
+
+**Test** (`experiments/final/finetune_test.csv`; congelato da `final_test.csv`):
+
+| Modello | classe R@10 | esatto R@10 | nuove classe R@10 |
+| :--- | :---: | :---: | :---: |
+| Congelato | **73.68 ± 0.40** | **14.27 ± 0.27** | **14.76 ± 0.95** |
+| Fine-tuning N = 4 | 71.54 ± 0.66 | 12.49 ± 0.10 | 10.79 ± 1.94 |
+
+**Costi** (`experiments/final/finetune_costi.csv`):
+
+| | Congelato | Fine-tuning N = 4 |
+| :--- | :---: | :---: |
+| Parametri allenabili | 1.84 M | 30.19 M |
+| Epoche fino all'early stopping (media) | 64.7 | 76.3 |
+| Tempo per epoca | circa 6 s | 233.6 s (circa 39 volte) |
+| Durata di una run | circa 0.11 h | 4.95 h |
+| Memoria di picco del processo | non misurata | 1856 MB |
+| MPNet intero (non allenato) | | ~17 min per epoca (stima dal benchmark), 111 M parametri |
+
+Il tempo del congelato viene dai riepiloghi wandb delle 3 run finali (include l'avvio); i tempi del
+fine-tuning dalle colonne `secondi` dei log di training.
+
+**Come leggerli**
+- Il fine-tuning **non migliora**: sul test perde 2.1 punti di classe R@10 (oltre il rumore tra
+  seed), 1.8 di esatto R@10 e 4 sulle combinazioni nuove. Il calo sulle combinazioni nuove è il più
+  netto, e va nella direzione dell'overfitting: il testo si adatta alle frasi del train.
+- Il costo sale di circa 39 volte per epoca e di circa 45 volte per run (4.95 h contro 0.11 h), con
+  16 volte più parametri da allenare.
+- Spiegazione plausibile, non verificata con un esperimento apposta: circa 14.000 frasi uniche nel
+  train sono poche per muovere 28 M di parametri in più.
+- Limiti da dichiarare: un solo N (4) e un solo lr (1e-5); il fine-tuning del video non è stato fatto
+  (servirebbero i video grezzi, circa 1.1 TB da riscaricare e ritagliare); la memoria del congelato non
+  è stata misurata; il test era già stato visto per i modelli finali, quindi il confronto è
+  informativo.
+
+Figura: `figures/finetune_costo_vs_recall.png`.
 
 ---
 
