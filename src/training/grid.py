@@ -1,4 +1,4 @@
-"""Griglia di iperparametri della Fase P4: lancia train.py una volta per configurazione.
+"""Griglia di iperparametri: lancia train.py una volta per configurazione.
 
 La griglia sta in experiments/configs/grid.yaml (--grid per usare un altro file): per ogni
 opzione di train.py la lista dei valori da provare. Quella di P4 e' completa, 48 config:
@@ -10,7 +10,7 @@ Una run e' fatta se il suo log mostra un training finito (early stopping o ultim
 e il checkpoint esiste: quelle fatte si saltano, anche la run di P3 che e' una delle 48.
 Si puo' interrompere (Ctrl+C) e rilanciare: riprende dalla prima run non finita.
 
-Seed sulle migliori (passo 5): --only con i nomi al seed 0 delle config scelte, --seeds 1 2.
+Seed sulle migliori: --only con i nomi al seed 0 delle config scelte, --seeds 1 2.
 
 Loss multi-positivo (ablation dopo P4): --positives frase|classe rilancia le config di --only
 con quella loss. I nomi di --only restano quelli della loss classica (senza suffisso); le nuove

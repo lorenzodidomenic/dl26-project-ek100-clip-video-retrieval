@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-baseline_zero_shot.py — Fase 3 (obiettivo minimo 1): baseline zero-shot.
+baseline_zero_shot.py: baseline zero-shot.
 
 Cosa fa, in tre passi:
   1. Carica le feature di TEST gia' estratte (video = TimeSformer, testo = MPNet)

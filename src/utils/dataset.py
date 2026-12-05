@@ -28,6 +28,10 @@ EPS = 1e-8          # sommato alla deviazione: evita divisioni per zero su featu
 def positive_labels(meta, positives):
     """Un'etichetta intera per clip: due clip con la stessa etichetta sono positive tra loro.
 
+    Due clip con la stessa etichetta sono positive tra loro:
+    - diag: ogni clip ha un etichetta sua, quindi la loss è classica dalla diag
+    - frase: stessa narrazione
+    - classe: stesso versbo e stesso nome
     Le etichette servono solo a confrontare righe dello stesso batch, quindi possono essere
     numerate in modo indipendente per ogni split.
     """

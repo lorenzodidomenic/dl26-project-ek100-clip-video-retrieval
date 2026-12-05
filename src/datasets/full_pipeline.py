@@ -1,6 +1,6 @@
 """Scarica, taglia ed estrae le feature di TUTTE le sessioni di retrieval, un blocco alla volta.
 
-Il disco non basta per tutti i video (~1.1 TB), quindi per ogni blocco di sessioni (--batch-gb):
+Per ottimizzare utilizzo del disco, quindi per ogni blocco di sessioni (--batch-gb):
 1. scarica i video con parallel_download (pezzi in parallelo, md5 verificato);
 2. ricontrolla l'md5 del video, taglia le clip (cut_clips) ed estrae le feature (extract_features);
 3. solo se la sessione ha una feature per ogni clip delle annotazioni cancella clip e video;

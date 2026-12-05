@@ -125,7 +125,9 @@ class FinetuneTask(RetrievalTask):  # pylint: disable=too-many-ancestors
     def forward(self, video, text):  # pylint: disable=arguments-differ
         """(z_v, z_t) da video standardizzato e testo = (hidden, maschera)."""
         hidden, mask = text
+        # qui passa a testo
         text_feat = (self.tail(hidden, mask) - self.text_mean) / self.text_std
+        # il model è quello del retrieval task
         return self.model(video, text_feat)
 
     def configure_optimizers(self):
