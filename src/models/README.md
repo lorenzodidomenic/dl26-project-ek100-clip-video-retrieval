@@ -40,8 +40,9 @@ Tutti e tre hanno il metodo `encode(frasi)`, che restituisce un array (n, dim):
   insieme alle immagini.
 
 Il dizionario `ENCODERS` associa a ogni nome (`bert`, `mpnet`, `clip`) la sua classe.
-La normalizzazione L2 delle feature si fa in un solo punto, quando si caricano
-(`utils/features.py`), uguale per tutti gli encoder.
+I vettori si salvano su disco così come escono dall'encoder. Al caricamento
+(`utils/features.py`) le baseline li normalizzano a norma 1; il training invece li
+standardizza con media e deviazione del train (`utils/dataset.py`).
 
 ## Teste di proiezione: `heads.py`
 
