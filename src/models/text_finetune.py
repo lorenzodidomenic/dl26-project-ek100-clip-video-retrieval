@@ -36,13 +36,14 @@ class MpnetTail(nn.Module):
         self.config = mpnet.config
         # dell'encoder si tengono solo gli ultimi layer e la tabella del bias di posizione
         self.encoder = mpnet.encoder
+        # si costruisce l'encoder solo con gli ultimi layer
         self.encoder.layer = nn.ModuleList(list(self.encoder.layer)[n_total - layers:])
         self.encoder.relative_attention_bias.requires_grad_(False)
 
     def forward(self, hidden, mask):  # pylint: disable=arguments-differ
         """Esegue i layer sugli hidden state; media dei token veri e norma L2."""
         attn = create_bidirectional_mask(
-            config=self.config, inputs_embeds=hidden, attention_mask=mask)      # prednde in ingresso outputu layer 8
+            config=self.config, inputs_embeds=hidden, attention_mask=mask)      # prende in ingresso outputu layer 8
         bias = self.encoder.compute_position_bias(hidden)
         for layer in self.encoder.layer:
             hidden = layer(hidden, attn, bias)[0]
