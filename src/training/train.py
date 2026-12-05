@@ -1,6 +1,6 @@
 """Training delle teste di proiezione con loss InfoNCE, con PyTorch Lightning e wandb.
 
-Pezzi (come nei laboratori):
+Pezzi:
 - dati: FeaturePairs (utils/dataset.py) e due DataLoader, train mescolato a ogni epoca e val
   con batch sempre uguali (permutazione fissa) per la loss;
 - RetrievalTask (training/task.py): il LightningModule con DualHead, InfoNCE e AdamW;
